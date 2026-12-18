@@ -8,11 +8,12 @@ const { protect, authorize } = require('../middleware/auth');
 // @access  Public
 router.post('/', async (req, res) => {
   try {
-    const { name, email, subject, message } = req.body;
+    const { name, email, phone, subject, message } = req.body;
 
     const contact = await Contact.create({
       name,
       email,
+      phone,
       subject,
       message,
     });
@@ -32,6 +33,35 @@ router.get('/', protect, authorize('admin'), async (req, res) => {
     res.status(200).json({ success: true, count: contacts.length, data: contacts });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// @desc    Update status / private note
+// @route   PUT /api/contacts/:id
+// @access  Private/Admin
+router.put('/:id', protect, authorize('admin'), async (req, res) => {
+  try {
+    const fields = {};
+    if (req.body.status !== undefined) fields.status = req.body.status;
+    if (req.body.adminNote !== undefined) fields.adminNote = req.body.adminNote;
+    const contact = await Contact.findByIdAndUpdate(req.params.id, { $set: fields }, { new: true, runValidators: true });
+    if (!contact) return res.status(404).json({ success: false, error: 'Message not found' });
+    res.status(200).json({ success: true, data: contact });
+  } catch (error) {
+    res.status(400).json({ success: false, error: error.message });
+  }
+});
+
+// @desc    Delete a message
+// @route   DELETE /api/contacts/:id
+// @access  Private/Admin
+router.delete('/:id', protect, authorize('admin'), async (req, res) => {
+  try {
+    const contact = await Contact.findByIdAndDelete(req.params.id);
+    if (!contact) return res.status(404).json({ success: false, error: 'Message not found' });
+    res.status(200).json({ success: true, data: {} });
+  } catch (error) {
+    res.status(400).json({ success: false, error: error.message });
   }
 });
 

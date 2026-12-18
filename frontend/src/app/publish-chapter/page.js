@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useApp } from "../../context/AppContext";
 import { Upload, Send, HelpCircle, Loader2 } from "lucide-react";
+import PageHero from "../../components/PageHero";
 
 export default function PublishChapter() {
   const { token, user, submitProposal } = useApp();
@@ -88,16 +89,15 @@ export default function PublishChapter() {
   };
 
   return (
+    <>
+      <PageHero
+        eyebrow="Edited Volumes"
+        title="Submit Book Chapter"
+        accent="Chapter"
+        subtitle="Submit your research chapter drafts for peer-reviewed academic multi-author books."
+      />
     <div className="container">
       <div style={{ maxWidth: "750px", margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: "40px" }}>
-          <h1 style={{ fontSize: "36px", fontWeight: 800, color: "var(--secondary-color)", fontFamily: "var(--font-outfit)" }}>
-            Submit Book Chapter
-          </h1>
-          <p style={{ color: "var(--text-light)", marginTop: "10px" }}>
-            Submit your research chapter drafts for peer-reviewed academic multi-author books.
-          </p>
-        </div>
 
         {error && <div className="alert alert-danger">{error}</div>}
         {success && <div className="alert alert-success">{success}</div>}
@@ -166,7 +166,7 @@ export default function PublishChapter() {
                   padding: "30px",
                   textAlign: "center",
                   cursor: "pointer",
-                  background: "#f9fafb",
+                  background: "var(--paper)",
                   transition: "var(--transition)",
                 }}
                 onDragOver={(e) => e.preventDefault()}
@@ -213,5 +213,6 @@ export default function PublishChapter() {
         </div>
       </div>
     </div>
+    </>
   );
 }

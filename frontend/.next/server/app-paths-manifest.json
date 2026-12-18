@@ -1,17 +1,23 @@
 {
-  "/favicon.ico/route": "app/favicon.ico/route.js",
   "/_not-found/page": "app/_not-found/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
   "/about/page": "app/about/page.js",
+  "/blog/page": "app/blog/page.js",
+  "/book-store/page": "app/book-store/page.js",
+  "/book-reviews/page": "app/book-reviews/page.js",
   "/cart/page": "app/cart/page.js",
   "/contact/page": "app/contact/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/gallery/page": "app/gallery/page.js",
   "/e-book/page": "app/e-book/page.js",
   "/journals/page": "app/journals/page.js",
-  "/gallery/page": "app/gallery/page.js",
+  "/policies/[slug]/page": "app/policies/[slug]/page.js",
   "/login/page": "app/login/page.js",
-  "/dashboard/page": "app/dashboard/page.js",
   "/page": "app/page.js",
   "/publish-book/page": "app/publish-book/page.js",
   "/publish-chapter/page": "app/publish-chapter/page.js",
   "/signup/page": "app/signup/page.js",
-  "/book-store/page": "app/book-store/page.js"
+  "/admin/[section]/page": "app/admin/[section]/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/blog/[slug]/page": "app/blog/[slug]/page.js"
 }

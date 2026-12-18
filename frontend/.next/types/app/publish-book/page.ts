@@ -1,4 +1,4 @@
-// File: C:\Adi_software_List\Griffin_publication\frontend\src\app\publish-book\page.js
+// File: C:\Users\dell\AppData\Local\Temp\claude\25fe5633f7544947\cd26ac76-2952-4e43-b6a5-bcf9a21985e2\scratchpad\release\frontend\src\app\publish-book\page.js
 import * as entry from '../../../../src/app/publish-book/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

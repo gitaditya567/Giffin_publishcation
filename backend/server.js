@@ -11,12 +11,16 @@ const journalRoutes = require('./routes/journalRoutes');
 const submissionRoutes = require('./routes/submissionRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const contactRoutes = require('./routes/contactRoutes');
+const contentRoutes = require('./routes/contentRoutes');
+const adminRoutes = require('./routes/adminRoutes');
+const { seedContent } = require('./models/Content');
+const Book = require('./models/Book');
 
 const app = express();
 
 // Middleware
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '1mb' })); // long articles
 
 // Serving uploaded files static route
 const uploadsPath = path.join(__dirname, 'uploads');
@@ -32,6 +36,8 @@ app.use('/api/journals', journalRoutes);
 app.use('/api/submissions', submissionRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/contacts', contactRoutes);
+app.use('/api/content', contentRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Health Check
 app.get('/api/health', (req, res) => {
@@ -44,8 +50,10 @@ const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/scripo
 
 mongoose
   .connect(MONGODB_URI)
-  .then(() => {
+  .then(async () => {
     console.log('MongoDB database connected successfully.');
+    await seedContent();
+    await Book.fillFormatPrices();
     app.listen(PORT, () => {
       console.log(`Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
     });

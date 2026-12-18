@@ -1,1 +1,1 @@
-self.__RSC_SERVER_MANIFEST="{\"node\":{},\"edge\":{},\"encryptionKey\":\"process.env.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY\"}"
+self.__RSC_SERVER_MANIFEST="{\"node\":{\"00f61a9441a0b1bf95205a7eb1480242106b33fd41\":{\"workers\":{\"app/admin/[section]/page\":{\"moduleId\":\"15065\",\"async\":false}},\"layer\":{\"app/admin/[section]/page\":\"action-browser\"}}},\"edge\":{},\"encryptionKey\":\"process.env.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY\"}"

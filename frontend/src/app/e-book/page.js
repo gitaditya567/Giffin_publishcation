@@ -2,7 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { useApp } from "../../context/AppContext";
+import { formatPrice } from "../../lib/format";
+import { priceOf } from "../../lib/books";
 import { Search, BookOpen, Download, X, Eye, Loader2 } from "lucide-react";
+import PageHero from "../../components/PageHero";
 
 export default function EBookStore() {
   const { addToCart, apiUrl } = useApp();
@@ -20,7 +23,7 @@ export default function EBookStore() {
       publishYear: "2023",
       language: "English",
       pages: "188",
-      price: 29.99,
+      price: 2699,
       category: "Multidisciplinary",
       coverImage: "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=400",
       description: "A comprehensive volume compiling groundbreaking multidisciplinary research methodologies and technical advancements.",
@@ -33,7 +36,7 @@ export default function EBookStore() {
       publishYear: "2023",
       language: "English",
       pages: "210",
-      price: 19.99,
+      price: 1799,
       category: "Academic Writing",
       coverImage: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=400",
       description: "An essential textbook outlining standard referencing, plagiarism checks, journal selection guidelines, and revision strategies.",
@@ -46,7 +49,7 @@ export default function EBookStore() {
       publishYear: "2024",
       language: "English",
       pages: "245",
-      price: 34.50,
+      price: 3105,
       category: "Engineering",
       coverImage: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&q=80&w=400",
       description: "Peer-reviewed research chapters on photovoltaic tech, smart grids, wind energy conversion systems, and eco-friendly structural design.",
@@ -87,15 +90,14 @@ export default function EBookStore() {
   }, [search]);
 
   return (
+    <>
+      <PageHero
+        eyebrow="Digital Library"
+        title="Academic E-Book Library"
+        accent="E-Book"
+        subtitle="Access instantly downloadable digital manuscripts, research volumes, and chapters. Reads perfectly on tablets, laptops, and e-readers."
+      />
     <div className="container" style={{ paddingTop: "40px", paddingBottom: "80px" }}>
-      <div style={{ textAlign: "center", marginBottom: "40px" }}>
-        <h1 style={{ fontSize: "36px", fontWeight: 800, color: "var(--secondary-color)", fontFamily: "var(--font-outfit)" }}>
-          Academic E-Book Library
-        </h1>
-        <p style={{ color: "var(--text-light)", marginTop: "10px", maxWidth: "600px", margin: "10px auto 0" }}>
-          Access instantly downloadable digital manuscripts, research volumes, and chapters. Reads perfectly on tablets, laptops, and e-readers.
-        </p>
-      </div>
 
       {/* Search Bar */}
       <div 
@@ -105,7 +107,7 @@ export default function EBookStore() {
           borderRadius: "var(--radius-md)",
           boxShadow: "var(--box-shadow)",
           marginBottom: "40px",
-          border: "1px solid #e2e8f0",
+          border: "1px solid var(--border-color)",
         }}
       >
         <div style={{ position: "relative", width: "100%" }}>
@@ -145,7 +147,7 @@ export default function EBookStore() {
           {books.map((book) => (
             <div 
               key={book.id || book._id} 
-              className="card-glass card-hover-effect animate-fade-in" 
+              className="card-glass tilt reveal" 
               style={{ 
                 padding: "25px",
                 display: "flex", 
@@ -154,7 +156,7 @@ export default function EBookStore() {
                 height: "100%",
                 background: "white",
                 borderRadius: "16px",
-                border: "1px solid #e2e8f0",
+                border: "1px solid var(--border-color)",
               }}
             >
               <div>
@@ -164,7 +166,7 @@ export default function EBookStore() {
                     borderRadius: "12px",
                     overflow: "hidden",
                     marginBottom: "20px",
-                    background: "#f1f5f9",
+                    background: "var(--paper-2)",
                     boxShadow: "0 4px 12px rgba(0,0,0,0.06)",
                   }}
                 >
@@ -177,17 +179,17 @@ export default function EBookStore() {
                 </div>
 
                 {/* Title */}
-                <h3 style={{ fontSize: "17px", fontWeight: 800, marginBottom: "8px", color: "#0f172a", lineHeight: "1.4" }}>
+                <h3 style={{ fontSize: "17px", fontWeight: 800, marginBottom: "8px", color: "var(--ink)", lineHeight: "1.4" }}>
                   📖 {book.title}
                 </h3>
 
                 {/* Chief Editor / Author */}
-                <div style={{ fontSize: "14px", fontWeight: 600, color: "#475569", marginBottom: "15px" }}>
-                  Chief Editor: <span style={{ color: "#0f172a" }}>{book.author || book.editor || "Dr. MS Dayanandaswamy"}</span>
+                <div style={{ fontSize: "14px", fontWeight: 600, color: "var(--text-light)", marginBottom: "15px" }}>
+                  Chief Editor: <span style={{ color: "var(--ink)" }}>{book.author || book.editor || "Dr. MS Dayanandaswamy"}</span>
                 </div>
 
                 {/* Metadata block matching exact requested format */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", color: "#334155", background: "#f8fafc", padding: "14px 16px", borderRadius: "12px", marginBottom: "20px", border: "1px solid #f1f5f9" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", color: "var(--text-dark)", background: "var(--paper)", padding: "14px 16px", borderRadius: "12px", marginBottom: "20px", border: "1px solid #f1f5f9" }}>
                   <div>📚 <strong>ISBN:</strong> {book.isbn || "978-93-94375-46-8"}</div>
                   <div>📅 <strong>Publish Year:</strong> {book.publishYear || "2023"}</div>
                   <div>🗣 <strong>Language:</strong> {book.language || "English"}</div>
@@ -208,7 +210,7 @@ export default function EBookStore() {
                   <button
                     onClick={() => addToCart(book)}
                     className="btn btn-outline btn-animate"
-                    style={{ flex: 1, padding: "10px", fontSize: "14px", fontWeight: 600, borderRadius: "25px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px", background: "white", borderColor: "#cbd5e1" }}
+                    style={{ flex: 1, padding: "10px", fontSize: "14px", fontWeight: 600, borderRadius: "25px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px", background: "white", borderColor: "var(--border-strong)" }}
                   >
                     <Download size={15} /> Download
                   </button>
@@ -228,8 +230,8 @@ export default function EBookStore() {
             left: 0,
             width: "100%",
             height: "100%",
-            backgroundColor: "rgba(0,0,0,0.75)",
-            backdropFilter: "blur(5px)",
+            backgroundColor: "rgba(250, 247, 242, 0.72)",
+            backdropFilter: "blur(8px)",
             zIndex: 1000,
             display: "flex",
             alignItems: "center",
@@ -259,24 +261,24 @@ export default function EBookStore() {
                 display: "flex", 
                 justifyContent: "space-between", 
                 alignItems: "center",
-                background: "#0f172a",
-                color: "white"
+                background: "linear-gradient(150deg, var(--accent-soft), #fff 70%)",
+                color: "var(--ink)"
               }}
             >
               <div>
                 <h3 style={{ fontSize: "18px", fontWeight: "bold" }}>📖 {selectedBook.title}</h3>
-                <p style={{ fontSize: "13px", color: "#cbd5e1" }}>Chief Editor: {selectedBook.author || selectedBook.editor} | ISBN: {selectedBook.isbn || "978-93-94375-46-8"}</p>
+                <p style={{ fontSize: "13px", color: "var(--text-light)" }}>Chief Editor: {selectedBook.author || selectedBook.editor} | ISBN: {selectedBook.isbn || "978-93-94375-46-8"}</p>
               </div>
               <button 
                 onClick={() => setSelectedBook(null)}
-                style={{ background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "50%", padding: "6px", cursor: "pointer", color: "white" }}
+                className="icon-btn" aria-label="Close reader"
               >
                 <X size={20} />
               </button>
             </div>
 
             {/* Document Reader Area */}
-            <div style={{ flex: 1, overflowY: "auto", padding: "40px 20px", backgroundColor: "#f3f4f6", fontFamily: "Georgia, serif" }}>
+            <div style={{ flex: 1, overflowY: "auto", padding: "40px 20px", backgroundColor: "var(--paper-2)", fontFamily: "Georgia, serif" }}>
               <div 
                 style={{ 
                   background: "white", 
@@ -288,17 +290,17 @@ export default function EBookStore() {
                   borderRadius: "12px",
                 }}
               >
-                <h2 style={{ textAlign: "center", fontSize: "24px", marginBottom: "10px", color: "#0f172a" }}>{selectedBook.title}</h2>
-                <div style={{ textAlign: "center", fontStyle: "italic", marginBottom: "30px", color: "#64748b" }}>Chief Editor: {selectedBook.author || selectedBook.editor}</div>
+                <h2 style={{ textAlign: "center", fontSize: "24px", marginBottom: "10px", color: "var(--ink)" }}>{selectedBook.title}</h2>
+                <div style={{ textAlign: "center", fontStyle: "italic", marginBottom: "30px", color: "var(--text-light)" }}>Chief Editor: {selectedBook.author || selectedBook.editor}</div>
                 
-                <div style={{ background: "#f8fafc", padding: "15px 20px", borderRadius: "10px", border: "1px solid #e2e8f0", marginBottom: "30px", fontFamily: "sans-serif", fontSize: "14px", color: "#334155" }}>
+                <div style={{ background: "var(--paper)", padding: "15px 20px", borderRadius: "10px", border: "1px solid var(--border-color)", marginBottom: "30px", fontFamily: "sans-serif", fontSize: "14px", color: "var(--text-dark)" }}>
                   <div>📚 <strong>ISBN:</strong> {selectedBook.isbn || "978-93-94375-46-8"}</div>
                   <div>📅 <strong>Publish Year:</strong> {selectedBook.publishYear || "2023"}</div>
                   <div>🗣 <strong>Language:</strong> {selectedBook.language || "English"}</div>
                   <div>📄 <strong>Pages:</strong> {selectedBook.pages || "188"}</div>
                 </div>
 
-                <h3 style={{ fontSize: "18px", marginTop: "20px", marginBottom: "15px", borderBottom: "1px solid #eee", paddingBottom: "5px", color: "#0f172a" }}>
+                <h3 style={{ fontSize: "18px", marginTop: "20px", marginBottom: "15px", borderBottom: "1px solid #eee", paddingBottom: "5px", color: "var(--ink)" }}>
                   Volume Introduction & Overview
                 </h3>
                 <p style={{ textIndent: "2em", marginBottom: "20px", lineHeight: "1.8", color: "#374151" }}>
@@ -324,18 +326,19 @@ export default function EBookStore() {
               <span style={{ fontSize: "14px", color: "var(--text-light)" }}>Full access available upon download/purchase.</span>
               <button
                 onClick={() => {
-                  addToCart(selectedBook);
+                  addToCart(selectedBook, "ebook");
                   setSelectedBook(null);
                 }}
                 className="btn btn-primary btn-animate"
                 style={{ padding: "10px 24px", borderRadius: "25px", fontWeight: 700 }}
               >
-                Download Full E-Book (${selectedBook.price ? selectedBook.price.toFixed(2) : "29.99"})
+                Download Full E-Book ({formatPrice(priceOf(selectedBook, "ebook") ?? selectedBook.price)})
               </button>
             </div>
           </div>
         </div>
       )}
     </div>
+    </>
   );
 }

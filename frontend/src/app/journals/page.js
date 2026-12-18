@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useApp } from "../../context/AppContext";
 import { BookOpen, Calendar, Award, Globe, FileText, Send, X, Loader2, Upload } from "lucide-react";
+import PageHero from "../../components/PageHero";
 
 export default function Journals() {
   const { apiUrl, token, submitProposal } = useApp();
@@ -84,15 +85,14 @@ export default function Journals() {
   };
 
   return (
+    <>
+      <PageHero
+        eyebrow="Research Papers & Journals"
+        title="Indexed Academic Journals"
+        accent="Academic"
+        subtitle="Submit your research papers to our peer-reviewed, open-access journals. Track publication stages and indexings."
+      />
     <div className="container">
-      <div style={{ textAlign: "center", marginBottom: "40px" }}>
-        <h1 style={{ fontSize: "36px", fontWeight: 800, color: "var(--secondary-color)", fontFamily: "var(--font-outfit)" }}>
-          Indexed Academic Journals
-        </h1>
-        <p style={{ color: "var(--text-light)", marginTop: "10px", maxWidth: "600px", margin: "10px auto 0" }}>
-          Submit your research papers to our peer-reviewed, open-access journals. Track publication stages and indexings.
-        </p>
-      </div>
 
       {loading ? (
         <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "300px" }}>
@@ -108,7 +108,7 @@ export default function Journals() {
           {journals.map((journal) => (
             <div 
               key={journal._id} 
-              className="card-glass" 
+              className="card-glass reveal" 
               style={{ 
                 background: "white", 
                 padding: "30px", 
@@ -127,11 +127,11 @@ export default function Journals() {
                   </h2>
                 </div>
                 <div style={{ display: "flex", gap: "15px" }}>
-                  <div style={{ textAlign: "center", background: "#f9fafb", padding: "8px 15px", borderRadius: "8px" }}>
+                  <div style={{ textAlign: "center", background: "var(--paper)", padding: "8px 15px", borderRadius: "8px" }}>
                     <div style={{ fontSize: "10px", textTransform: "uppercase", color: "var(--text-light)" }}>Impact Factor</div>
                     <div style={{ fontSize: "18px", fontWeight: "bold", color: "var(--primary-color)" }}>{journal.impactFactor}</div>
                   </div>
-                  <div style={{ textAlign: "center", background: "#f9fafb", padding: "8px 15px", borderRadius: "8px" }}>
+                  <div style={{ textAlign: "center", background: "var(--paper)", padding: "8px 15px", borderRadius: "8px" }}>
                     <div style={{ fontSize: "10px", textTransform: "uppercase", color: "var(--text-light)" }}>Frequency</div>
                     <div style={{ fontSize: "15px", fontWeight: "bold" }}>{journal.frequency}</div>
                   </div>
@@ -144,7 +144,7 @@ export default function Journals() {
                 <h4 style={{ fontSize: "13px", textTransform: "uppercase", color: "var(--text-dark)", marginBottom: "8px", fontWeight: "bold" }}>Indexed In:</h4>
                 <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
                   {journal.indexing.map((idx, index) => (
-                    <span key={index} style={{ background: "#f3f4f6", color: "var(--text-dark)", padding: "4px 12px", borderRadius: "20px", fontSize: "12px", border: "1px solid var(--border-color)" }}>
+                    <span key={index} style={{ background: "var(--paper-2)", color: "var(--text-dark)", padding: "4px 12px", borderRadius: "20px", fontSize: "12px", border: "1px solid var(--border-color)" }}>
                       {idx}
                     </span>
                   ))}
@@ -180,8 +180,8 @@ export default function Journals() {
             left: 0,
             width: "100%",
             height: "100%",
-            backgroundColor: "rgba(0,0,0,0.75)",
-            backdropFilter: "blur(5px)",
+            backgroundColor: "rgba(250, 247, 242, 0.72)",
+            backdropFilter: "blur(8px)",
             zIndex: 1000,
             display: "flex",
             alignItems: "center",
@@ -278,5 +278,6 @@ export default function Journals() {
         </div>
       )}
     </div>
+    </>
   );
 }

@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
+const mongoose = require('mongoose');
 const Order = require('../models/Order');
+const Book = require('../models/Book');
 const { protect, authorize } = require('../middleware/auth');
 
 // @desc    Create a new bookstore order
@@ -8,15 +10,35 @@ const { protect, authorize } = require('../middleware/auth');
 // @access  Private
 router.post('/', protect, async (req, res) => {
   try {
-    const { items, totalAmount, shippingAddress } = req.body;
+    const { items, shippingAddress } = req.body;
 
-    if (!items || items.length === 0) {
+    if (!Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ success: false, error: 'Please add items to your cart' });
     }
 
+    // Prices come from the catalogue, never from the browser.
+    const lines = [];
+    for (const item of items) {
+      const book = mongoose.isValidObjectId(item.book) ? await Book.findById(item.book) : null;
+      if (!book) {
+        return res.status(400).json({ success: false, error: 'A book in your cart is no longer available' });
+      }
+      const format = item.format || book.type;
+      const price = book.priceFor(format);
+      const quantity = Number(item.quantity);
+      if (price == null) {
+        return res.status(400).json({ success: false, error: `"${book.title}" is not sold as ${format === 'ebook' ? 'an e-book' : 'a paperback'}` });
+      }
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) {
+        return res.status(400).json({ success: false, error: 'Please choose a quantity between 1 and 100' });
+      }
+      lines.push({ book: book._id, format, quantity, price });
+    }
+    const totalAmount = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
+
     const order = await Order.create({
       user: req.user.id,
-      items,
+      items: lines,
       totalAmount,
       shippingAddress,
       paymentStatus: 'paid', // Simulating successful immediate payment in mock flow

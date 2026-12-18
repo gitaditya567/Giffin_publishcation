@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "../../context/AppContext";
@@ -16,9 +16,9 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
 
   // If already logged in, redirect
-  if (user) {
-    router.push("/dashboard");
-  }
+  useEffect(() => {
+    if (user) router.push("/dashboard");
+  }, [user, router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

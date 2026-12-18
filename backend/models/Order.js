@@ -13,6 +13,10 @@ const OrderSchema = new mongoose.Schema({
         ref: 'Book',
         required: true,
       },
+      format: {
+        type: String,
+        enum: ['paperback', 'ebook'],
+      },
       quantity: {
         type: Number,
         required: true,

@@ -24,7 +24,7 @@ const books = [
     title: 'Advanced Research Methodology in Sciences',
     author: 'Dr. Robert Jenkins',
     description: 'A comprehensive guide to experimental designs, empirical modeling, and statistical inference for contemporary research applications across physical and biological sciences.',
-    price: 49.99,
+    price: 4499,
     coverImage: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=400',
     category: 'Research Methodology',
     type: 'paperback',
@@ -34,7 +34,7 @@ const books = [
     title: 'Modern Academic Writing and Ethical Publishing',
     author: 'Prof. Clara Higgins',
     description: 'An essential textbook for early-career researchers outlining standard referencing, plagiarism check tools, journal selection guidelines, and manuscript revision strategies.',
-    price: 19.99,
+    price: 1799,
     coverImage: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=400',
     category: 'Academic Writing',
     type: 'ebook',
@@ -44,7 +44,7 @@ const books = [
     title: 'Data Science & Machine Learning Applications',
     author: 'Dr. Amit Patel',
     description: 'Explore practical implementations of regression, deep learning, NLP, and neural networks in medical analytics, agronomy, and fintech domains.',
-    price: 75.00,
+    price: 6750,
     coverImage: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400',
     category: 'Computer Science',
     type: 'paperback',
@@ -54,7 +54,7 @@ const books = [
     title: 'Sustainable Engineering and Green Energy',
     author: 'Engr. Sarah Connor',
     description: 'This volume features peer-reviewed chapters on photovoltaic tech, smart grids, wind energy conversion systems, and eco-friendly structural design.',
-    price: 34.50,
+    price: 3105,
     coverImage: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&q=80&w=400',
     category: 'Engineering',
     type: 'ebook',
@@ -100,7 +100,9 @@ const seedDB = async () => {
     console.log('Users seeded successfully.');
 
     // Seed books
-    await Book.insertMany(books);
+    for (const b of books) {
+      await Book.create({ ...b, [`${b.type}Price`]: b.price });
+    }
     console.log('Books seeded successfully.');
 
     // Seed journals

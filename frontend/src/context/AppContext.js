@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { cartKey, formatsOf, priceOf } from "../lib/books";
 
 const AppContext = createContext();
 
@@ -17,7 +18,7 @@ export function AppProvider({ children }) {
     if (typeof window !== "undefined") {
       const storedToken = localStorage.getItem("griffin_token");
       const storedUser = localStorage.getItem("griffin_user");
-      const storedCart = localStorage.getItem("griffin_cart");
+      const storedCart = localStorage.getItem("griffin_cart_inr");
 
       if (storedToken && storedUser) {
         setToken(storedToken);
@@ -33,7 +34,7 @@ export function AppProvider({ children }) {
   // Sync Cart to LocalStorage
   useEffect(() => {
     if (typeof window !== "undefined" && !loading) {
-      localStorage.setItem("griffin_cart", JSON.stringify(cart));
+      localStorage.setItem("griffin_cart_inr", JSON.stringify(cart));
     }
   }, [cart, loading]);
 
@@ -92,30 +93,29 @@ export function AppProvider({ children }) {
   };
 
   // Cart Operations
-  const addToCart = (book) => {
+  // Cart lines are kept per book and format (see cartKey).
+  const addToCart = (book, format = formatsOf(book)[0]?.format) => {
+    const price = priceOf(book, format);
+    if (price == null) return;
+    const key = cartKey({ book, format });
     setCart((prevCart) => {
-      const existingItem = prevCart.find((item) => item.book._id === book._id);
-      if (existingItem) {
-        return prevCart.map((item) =>
-          item.book._id === book._id ? { ...item, quantity: item.quantity + 1 } : item
-        );
+      if (prevCart.some((item) => cartKey(item) === key)) {
+        return prevCart.map((item) => (cartKey(item) === key ? { ...item, quantity: item.quantity + 1 } : item));
       }
-      return [...prevCart, { book, quantity: 1, price: book.price }];
+      return [...prevCart, { book, format, quantity: 1, price }];
     });
   };
 
-  const removeFromCart = (bookId) => {
-    setCart((prevCart) => prevCart.filter((item) => item.book._id !== bookId));
+  const removeFromCart = (key) => {
+    setCart((prevCart) => prevCart.filter((item) => cartKey(item) !== key));
   };
 
-  const updateCartQuantity = (bookId, qty) => {
+  const updateCartQuantity = (key, qty) => {
     if (qty <= 0) {
-      removeFromCart(bookId);
+      removeFromCart(key);
       return;
     }
-    setCart((prevCart) =>
-      prevCart.map((item) => (item.book._id === bookId ? { ...item, quantity: qty } : item))
-    );
+    setCart((prevCart) => prevCart.map((item) => (cartKey(item) === key ? { ...item, quantity: qty } : item)));
   };
 
   const clearCart = () => {
@@ -157,46 +157,13 @@ export function AppProvider({ children }) {
     }
   };
 
-  // Get all submissions (Admin)
-  const getAllSubmissions = async () => {
-    try {
-      const res = await fetch(`${API_URL}/submissions`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      const data = await res.json();
-      return data.success ? data.data : [];
-    } catch (err) {
-      console.error(err);
-      return [];
-    }
-  };
-
-  // Update submission status (Admin)
-  const updateSubmissionStatus = async (submissionId, status, adminComments) => {
-    try {
-      const res = await fetch(`${API_URL}/submissions/${submissionId}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ status, adminComments }),
-      });
-      const data = await res.json();
-      return { success: data.success, error: data.error };
-    } catch (err) {
-      console.error(err);
-      return { success: false, error: err.message };
-    }
-  };
-
   // Submit Contact Form
-  const submitContactForm = async (name, email, subject, message) => {
+  const submitContactForm = async (name, email, phone, subject, message) => {
     try {
       const res = await fetch(`${API_URL}/contacts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, subject, message }),
+        body: JSON.stringify({ name, email, phone, subject, message }),
       });
       const data = await res.json();
       return { success: data.success, error: data.error };
@@ -211,10 +178,9 @@ export function AppProvider({ children }) {
     try {
       const itemsPayload = cart.map((item) => ({
         book: item.book._id,
+        format: item.format || item.book.type,
         quantity: item.quantity,
-        price: item.price,
       }));
-      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
       const res = await fetch(`${API_URL}/orders`, {
         method: "POST",
@@ -222,7 +188,7 @@ export function AppProvider({ children }) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ items: itemsPayload, totalAmount, shippingAddress }),
+        body: JSON.stringify({ items: itemsPayload, shippingAddress }),
       });
       const data = await res.json();
       if (!data.success) {
@@ -236,11 +202,10 @@ export function AppProvider({ children }) {
     }
   };
 
-  // Get orders (User or Admin)
+  // Get the current user's orders
   const getOrders = async () => {
     try {
-      const endpoint = user?.role === "admin" ? `${API_URL}/orders` : `${API_URL}/orders/my`;
-      const res = await fetch(endpoint, {
+      const res = await fetch(`${API_URL}/orders/my`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -268,8 +233,6 @@ export function AppProvider({ children }) {
         clearCart,
         submitProposal,
         getMySubmissions,
-        getAllSubmissions,
-        updateSubmissionStatus,
         submitContactForm,
         checkoutCart,
         getOrders,

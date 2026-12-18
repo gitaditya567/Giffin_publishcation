@@ -10,9 +10,14 @@ const ContactSchema = new mongoose.Schema({
     type: String,
     required: [true, 'Please add an email address'],
     match: [
-      /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
       'Please add a valid email',
     ],
+  },
+  phone: {
+    type: String,
+    required: [true, 'Please add a phone or WhatsApp number'],
+    trim: true,
   },
   subject: {
     type: String,
@@ -22,6 +27,15 @@ const ContactSchema = new mongoose.Schema({
   message: {
     type: String,
     required: [true, 'Please add a message'],
+  },
+  status: {
+    type: String,
+    enum: ['new', 'read', 'replied'],
+    default: 'new',
+  },
+  adminNote: {
+    type: String,
+    trim: true,
   },
   createdAt: {
     type: Date,

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useApp } from "../../context/AppContext";
+import { formatPrice } from "../../lib/format";
+import { cartKey, FORMAT_NAMES } from "../../lib/books";
 import { Trash2, ShoppingCart, ArrowLeft, Loader2, CheckCircle } from "lucide-react";
 
 export default function Cart() {
@@ -19,7 +21,7 @@ export default function Cart() {
   const [error, setError] = useState("");
 
   const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const shipping = subtotal > 0 ? 5.0 : 0;
+  const shipping = subtotal > 0 ? 450 : 0;
   const total = subtotal + shipping;
 
   const handleCheckout = async (e) => {
@@ -96,7 +98,7 @@ export default function Cart() {
           <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
             {cart.map((item) => (
               <div 
-                key={item.book._id} 
+                key={cartKey(item)} 
                 className="card-glass" 
                 style={{ 
                   background: "white", 
@@ -116,8 +118,8 @@ export default function Cart() {
                 </div>
 
                 <div style={{ flex: 1, minWidth: "200px" }}>
-                  <span style={{ fontSize: "11px", fontWeight: "bold", background: "#f3f4f6", padding: "2px 8px", borderRadius: "10px", textTransform: "uppercase" }}>
-                    {item.book.type}
+                  <span style={{ fontSize: "11px", fontWeight: "bold", background: "var(--paper-2)", padding: "2px 8px", borderRadius: "10px", textTransform: "uppercase" }}>
+                    {FORMAT_NAMES[item.format || item.book.type]}
                   </span>
                   <h3 style={{ fontSize: "16px", fontWeight: "bold", marginTop: "5px", color: "var(--secondary-color)" }}>
                     {item.book.title}
@@ -129,26 +131,26 @@ export default function Cart() {
                   {/* Quantity controls */}
                   <div style={{ display: "flex", alignItems: "center", border: "1px solid var(--border-color)", borderRadius: "6px", overflow: "hidden" }}>
                     <button 
-                      onClick={() => updateCartQuantity(item.book._id, item.quantity - 1)}
-                      style={{ padding: "4px 10px", border: "none", background: "#f9fafb", cursor: "pointer" }}
+                      onClick={() => updateCartQuantity(cartKey(item), item.quantity - 1)}
+                      style={{ padding: "4px 10px", border: "none", background: "var(--paper)", cursor: "pointer" }}
                     >
                       -
                     </button>
                     <span style={{ padding: "0 12px", fontSize: "14px", fontWeight: "bold" }}>{item.quantity}</span>
                     <button 
-                      onClick={() => updateCartQuantity(item.book._id, item.quantity + 1)}
-                      style={{ padding: "4px 10px", border: "none", background: "#f9fafb", cursor: "pointer" }}
+                      onClick={() => updateCartQuantity(cartKey(item), item.quantity + 1)}
+                      style={{ padding: "4px 10px", border: "none", background: "var(--paper)", cursor: "pointer" }}
                     >
                       +
                     </button>
                   </div>
 
                   <span style={{ fontWeight: "bold", fontSize: "16px", minWidth: "70px", textAlign: "right" }}>
-                    ${(item.price * item.quantity).toFixed(2)}
+                    {formatPrice(item.price * item.quantity)}
                   </span>
 
                   <button 
-                    onClick={() => removeFromCart(item.book._id)}
+                    onClick={() => removeFromCart(cartKey(item))}
                     style={{ background: "none", border: "none", cursor: "pointer", color: "#dc2626" }}
                     aria-label="Remove item"
                   >
@@ -170,15 +172,15 @@ export default function Cart() {
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "14px", color: "var(--text-dark)", marginBottom: "20px" }}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <span>Subtotal</span>
-                <span>${subtotal.toFixed(2)}</span>
+                <span>{formatPrice(subtotal)}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <span>Simulated Shipping</span>
-                <span>${shipping.toFixed(2)}</span>
+                <span>{formatPrice(shipping)}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", fontWeight: "bold", fontSize: "18px", borderTop: "1px solid var(--border-color)", paddingTop: "12px", color: "var(--secondary-color)" }}>
                 <span>Total</span>
-                <span>${total.toFixed(2)}</span>
+                <span>{formatPrice(total)}</span>
               </div>
             </div>
 

@@ -1,17 +1,23 @@
 {
-  "/favicon.ico/route": "/favicon.ico",
   "/_not-found/page": "/_not-found",
+  "/favicon.ico/route": "/favicon.ico",
   "/about/page": "/about",
+  "/blog/page": "/blog",
+  "/book-store/page": "/book-store",
+  "/book-reviews/page": "/book-reviews",
   "/cart/page": "/cart",
   "/contact/page": "/contact",
+  "/dashboard/page": "/dashboard",
+  "/gallery/page": "/gallery",
   "/e-book/page": "/e-book",
   "/journals/page": "/journals",
-  "/gallery/page": "/gallery",
+  "/policies/[slug]/page": "/policies/[slug]",
   "/login/page": "/login",
-  "/dashboard/page": "/dashboard",
   "/page": "/",
   "/publish-book/page": "/publish-book",
   "/publish-chapter/page": "/publish-chapter",
   "/signup/page": "/signup",
-  "/book-store/page": "/book-store"
+  "/admin/[section]/page": "/admin/[section]",
+  "/admin/page": "/admin",
+  "/blog/[slug]/page": "/blog/[slug]"
 }

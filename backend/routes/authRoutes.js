@@ -104,4 +104,25 @@ router.get('/me', protect, async (req, res) => {
   }
 });
 
+// @desc    Change own password
+// @route   PUT /api/auth/password
+// @access  Private
+router.put('/password', protect, async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    const user = await User.findById(req.user.id).select('+password');
+    if (!(await user.matchPassword(String(currentPassword || '')))) {
+      return res.status(400).json({ success: false, error: 'The current password is not correct' });
+    }
+    if (typeof newPassword !== 'string' || newPassword.length < 8) {
+      return res.status(400).json({ success: false, error: 'The new password needs at least 8 characters' });
+    }
+    user.password = newPassword;
+    await user.save();
+    res.status(200).json({ success: true });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
 module.exports = router;

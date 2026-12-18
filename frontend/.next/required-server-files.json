@@ -96,7 +96,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "C:\\Adi_software_List\\Griffin_publication\\frontend",
+    "outputFileTracingRoot": "C:\\Users\\dell\\AppData\\Local\\Temp\\claude\\25fe5633f7544947\\cd26ac76-2952-4e43-b6a5-bcf9a21985e2\\scratchpad\\release\\frontend",
     "experimental": {
       "allowedDevOrigins": [],
       "nodeMiddleware": false,
@@ -175,7 +175,7 @@
       "forceSwcTransforms": false,
       "largePageDataBytes": 128000,
       "turbo": {
-        "root": "C:\\Adi_software_List\\Griffin_publication\\frontend"
+        "root": "C:\\Users\\dell\\AppData\\Local\\Temp\\claude\\25fe5633f7544947\\cd26ac76-2952-4e43-b6a5-bcf9a21985e2\\scratchpad\\release\\frontend"
       },
       "typedRoutes": false,
       "typedEnv": false,
@@ -295,7 +295,7 @@
       "fallback": []
     }
   },
-  "appDir": "C:\\Adi_software_List\\Griffin_publication\\frontend",
+  "appDir": "C:\\Users\\dell\\AppData\\Local\\Temp\\claude\\25fe5633f7544947\\cd26ac76-2952-4e43-b6a5-bcf9a21985e2\\scratchpad\\release\\frontend",
   "relativeAppDir": "",
   "files": [
     ".next\\routes-manifest.json",
@@ -317,6 +317,6 @@
     ".next\\server\\next-font-manifest.json"
   ],
   "ignore": [
-    "node_modules\\next\\dist\\compiled\\@ampproject\\toolbox-optimizer\\**\\*"
+    "..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Adi_software_List\\Griffin_publication\\frontend\\node_modules\\next\\dist\\compiled\\@ampproject\\toolbox-optimizer\\**\\*"
   ]
 }
